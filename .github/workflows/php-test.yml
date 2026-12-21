@@ -1,0 +1,34 @@
+# Nama workflow yang tampil di GitHub Actions
+name: PHP Unit Testing
+
+# Jalankan workflow saat push atau Pull Request menuju branch main
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# Batasi akses token GitHub hanya untuk membaca isi repository
+permissions:
+  contents: read
+
+# Daftar job yang dijalankan oleh workflow
+jobs:
+  # Job pengujian utama
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # Urutan langkah yang dijalankan pada job test
+    steps:
+      # Unduh kode repository ke runner GitHub Actions
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Siapkan PHP 8.2 beserta ekstensi dan Composer
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: curl, mbstring
+          tools: composer
