@@ -67,4 +67,23 @@ class WorkflowTest extends TestCase
             'YAML tidak boleh berisi karakter tab, pakai spasi'
         );
     }
+
+    // TC4. Skenario: di GitHub Actions, Secret harus terisi dan berupa https
+    public function test_secret_terbaca_di_github_actions(): void
+    {
+        if (getenv('GITHUB_ACTIONS') !== 'true') {
+            $this->markTestSkipped('Hanya berlaku di GitHub Actions');
+        }
+
+        $nilai = (string) getenv('WILAYAH_API_BASE');
+        $this->assertNotEmpty(
+            $nilai,
+            'Secret WILAYAH_API_BASE belum diisi di GitHub'
+        );
+        $this->assertStringStartsWith(
+            'https://',
+            $nilai,
+            'Secret WILAYAH_API_BASE harus diawali https://'
+        );
+    }
 }
