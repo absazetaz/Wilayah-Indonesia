@@ -32,3 +32,13 @@ jobs:
           php-version: '8.2'
           extensions: curl, mbstring
           tools: composer
+
+      # Pasang dependency PHP dari composer.lock
+      - name: Install dependencies
+        run: composer install --no-progress --prefer-dist
+
+      # Jalankan PHPUnit dengan Secret alamat API
+      - name: Run PHPUnit tests
+        env:
+          WILAYAH_API_BASE: ${{ secrets.WILAYAH_API_BASE }}
+        run: vendor/bin/phpunit --configuration phpunit.xml
