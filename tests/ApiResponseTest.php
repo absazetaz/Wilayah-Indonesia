@@ -91,4 +91,25 @@ class ApiResponseTest extends TestCase
             $this->assertArrayHasKey('name', $kab, 'Field name tidak ada');
         }
     }
+
+    // TC8. Skenario: provinces -> regencies -> districts -> villages
+    // (id diambil dinamis dari respons sebelumnya) semuanya membalas HTTP 200
+    public function test_endpoint_berjenjang_membalas_200(): void
+    {
+        $id = $this->idProvinsiPertama();
+        $this->assertSame(
+            200,
+            self::$kodeProvinsi,
+            'Endpoint ' . API_BASE . '/provinces.json harus 200, bukan '
+                . self::$kodeProvinsi
+        );
+        foreach (['regencies', 'districts', 'villages'] as $jenis) {
+            $url = API_BASE . "/{$jenis}/{$id}.json";
+            [$kode, $body] = self::ambil("/{$jenis}/{$id}.json");
+            $this->assertSame(200, $kode, "Endpoint $url harus 200, bukan $kode");
+            $daftar = json_decode($body, true);
+            $this->assertNotEmpty($daftar, "Respons $url tidak boleh kosong");
+            $id = (string) $daftar[0]['id'];
+        }
+    }
 }
